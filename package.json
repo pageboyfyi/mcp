@@ -1,0 +1,20 @@
+{
+  "name": "@pageboyfyi/mcp",
+  "mcpName": "fyi.pageboy/mcp",
+  "version": "0.1.2",
+  "description": "Pageboy notifications and decisions over MCP stdio",
+  "type": "module",
+  "bin": {
+    "pageboy-mcp": "dist/server.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "zod": "4.6.7"
+  }
+}
