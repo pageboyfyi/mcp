@@ -1,7 +1,7 @@
 {
   "name": "@pagebeep/mcp",
   "mcpName": "fyi.pagebeep/mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Pagebeep notifications and decisions over MCP stdio",
   "type": "module",
   "bin": {
