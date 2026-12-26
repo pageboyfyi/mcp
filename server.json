@@ -4,12 +4,12 @@
   "title": "Pagebeep",
   "description": "Browser notifications, approvals and text replies for coding agents. Free during public beta.",
   "websiteUrl": "https://pagebeep.fyi",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@pagebeep/mcp",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         {

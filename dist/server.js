@@ -26,7 +26,7 @@ async function send(origin, path2, token, body, signal, timeout = 1e4, verifier)
   const limit = AbortSignal.timeout(timeout);
   let res;
   try {
-    res = await fetch(endpoint(origin) + "/v1/" + path2, {
+    res = await fetch(endpoint(origin) + "/v2/" + path2, {
       method: body ? "POST" : "GET",
       headers: {
         authorization: "Bearer " + token,
@@ -75,8 +75,8 @@ function decision(r) {
   throw new PagebeepError("invalid_decision");
 }
 function path(id) {
-  if (!/^[a-f0-9]{32}$/.test(id)) throw new PagebeepError("invalid_page_id");
-  return "pages/" + id;
+  if (!/^[a-f0-9]{32}$/.test(id)) throw new PagebeepError("invalid_beep_id");
+  return "beeps/" + id;
 }
 var Pagebeep = class {
   #key;
@@ -91,7 +91,7 @@ var Pagebeep = class {
       (k) => k in input
     ))
       throw new PagebeepError("use_ask");
-    const r = await send(this.#origin, "pages", this.#key, input, signal);
+    const r = await send(this.#origin, "beeps", this.#key, input, signal);
     if (![
       "accepted",
       "partial",
@@ -108,14 +108,14 @@ var Pagebeep = class {
       throw new PagebeepError("missing_actions");
     const r = await send(
       this.#origin,
-      "pages",
+      "beeps",
       this.#key,
       { ...input, expires_in: input.expires_in ?? 300 },
       signal
     );
-    if (r.status !== "pending" || typeof r.page_id !== "string" || !Number.isInteger(r.expires))
+    if (r.status !== "pending" || typeof r.beep_id !== "string" || !Number.isInteger(r.expires))
       throw new PagebeepError("invalid_request_id");
-    path(r.page_id);
+    path(r.beep_id);
     return r;
   }
   async poll(id, wait = 30, signal) {
@@ -157,7 +157,7 @@ var Pagebeep = class {
         if (left <= 0) return { status: "expired" };
         const deadline = AbortSignal.timeout(Math.ceil(left));
         const r = await this.poll(
-          pending.page_id,
+          pending.beep_id,
           Math.min(30, Math.ceil(left / 1e3)),
           signal ? AbortSignal.any([signal, deadline]) : deadline
         ).catch((error) => {
@@ -173,7 +173,7 @@ var Pagebeep = class {
         return r;
       }
     } finally {
-      if (!finished) await this.cancel(pending.page_id).catch(() => {
+      if (!finished) await this.cancel(pending.beep_id).catch(() => {
       });
     }
   }
@@ -366,7 +366,7 @@ async function main() {
     console.log("Usage: pagebeep-mcp [login [--reauthorize]]");
     return;
   }
-  const server = new McpServer({ name: "pagebeep", version: "0.1.2" });
+  const server = new McpServer({ name: "pagebeep", version: "0.2.0" });
   let connecting;
   async function client() {
     if (process.env.PAGEBEEP_KEY)
