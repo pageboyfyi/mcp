@@ -1,11 +1,11 @@
 {
-  "name": "@pageboyfyi/mcp",
-  "mcpName": "fyi.pageboy/mcp",
+  "name": "@pagebeep/mcp",
+  "mcpName": "fyi.pagebeep/mcp",
   "version": "0.1.2",
-  "description": "Pageboy notifications and decisions over MCP stdio",
+  "description": "Pagebeep notifications and decisions over MCP stdio",
   "type": "module",
   "bin": {
-    "pageboy-mcp": "dist/server.js"
+    "pagebeep-mcp": "dist/server.js"
   },
   "files": [
     "dist"
@@ -16,5 +16,13 @@
   "dependencies": {
     "@modelcontextprotocol/server": "2.6.0",
     "zod": "4.6.7"
+  },
+  "homepage": "https://pagebeep.fyi/mcp",
+  "bugs": {
+    "email": "support@pagebeep.fyi"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }
